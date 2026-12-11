@@ -4,104 +4,125 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BuildByte Studio | Coding and AI workshops for kids in Brisbane, Springfield and Ipswich</title>
-<meta name="description" content="Fun, hands on micro:bit coding workshops for kids aged 6 to 14 in Brisbane and Ipswich, Queensland.">
+<meta name="description" content="Small group coding and AI workshops for kids aged 6 to 14 in Brisbane, Springfield and Ipswich. ScratchJr, BBC micro:bit, and robots later, with a real teacher.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#1f2340; --soft:#5a5f7d; --bg:#fffaf2;
-    --sun:#ffc93c; --sky:#4cc9f0; --grass:#5bd17f; --berry:#ff6b8b; --grape:#7b61ff;
-    --card:#ffffff; --radius:22px;
+    --canvas:#FAF8F4; --surface:#FFFFFF; --sand:#F1EDE4; --ink:#182230; --soft:#4A5565; --line:#E4DED2;
+    --teal:#0F766E; --teal-d:#0B5D57; --teal-t:#E3F2EF; --amber:#E06D3B; --amber-t:#FCEBE2;
+    --owl:#FDF1D8; --octo:#EDE7FB; --shark:#E3EEF9;
+    --r:18px;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
-  h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.15;margin:0 0 .5em}
-  a{color:var(--grape)}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-  /* top bar */
-  header.top{position:sticky;top:0;z-index:10;background:rgba(255,250,242,.92);backdrop-filter:blur(6px);border-bottom:3px dotted #f1e3c8}
-  header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px}
-  .logo{display:flex;align-items:center;gap:10px;font-family:"Baloo 2";font-weight:800;font-size:1.45rem;color:var(--ink);text-decoration:none}
-  .logo .bot{width:40px;height:40px}
-  nav a{margin-left:16px;font-weight:700;text-decoration:none;color:var(--ink)}
-  nav a:hover{color:var(--grape)}
-  .btn{display:inline-block;background:var(--grape);color:#fff;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:999px;border:0;font-size:1.05rem;cursor:pointer;box-shadow:0 5px 0 #4b37c9;transition:transform .1s}
-  .btn:hover{transform:translateY(-2px)}
-  .btn:active{transform:translateY(3px);box-shadow:0 2px 0 #4b37c9}
-  .btn.alt{background:var(--sun);color:var(--ink);box-shadow:0 5px 0 #d9a21a}
-  @media (max-width:760px){ nav a:not(.btn){display:none} nav a.btn{padding:10px 18px;font-size:.95rem} }
+  body{margin:0;background:var(--canvas);color:var(--ink);font:17px/1.6 "Plus Jakarta Sans",system-ui,sans-serif}
+  h1,h2,h3{font-family:Fredoka,"Plus Jakarta Sans",sans-serif;font-weight:600;line-height:1.15;margin:0 0 .45em}
+  h1{font-size:clamp(2.3rem,5.2vw,3.6rem);letter-spacing:-.01em}
+  h2{font-size:clamp(1.7rem,3.6vw,2.4rem)}
+  h3{font-size:1.35rem;font-weight:500}
+  p{margin:0 0 1em}
+  a{color:var(--teal)}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+  .prose{max-width:64ch}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+  .tbc{border-bottom:2px dotted var(--amber)}
+  section{padding:76px 0}
+  .eyebrow{display:block;margin-bottom:10px;color:var(--teal)}
+  /* header */
+  header{position:sticky;top:0;z-index:10;background:rgba(250,248,244,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:Fredoka;font-weight:600;font-size:1.35rem}
+  .logo svg{width:34px;height:34px}
+  nav a{margin-left:22px;color:var(--ink);text-decoration:none;font-weight:500;font-size:.95rem}
+  nav a:hover{color:var(--teal)}
+  .btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;padding:13px 24px;border-radius:999px;border:0;font:inherit;font-weight:700;cursor:pointer;transition:background .15s}
+  .btn:hover{background:var(--teal-d)}
+  .btn.ghost{background:transparent;color:var(--teal);box-shadow:inset 0 0 0 2px var(--teal)}
+  nav .btn{padding:9px 18px;color:#fff;margin-left:22px}
+  @media (max-width:820px){nav a:not(.btn){display:none}}
   /* hero */
-  .hero{padding:56px 0 40px;overflow:hidden}
-  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
-  .hero h1{font-size:clamp(2.2rem,5vw,3.6rem)}
-  .hero h1 span{color:var(--grape)}
-  .hero p.lead{font-size:1.2rem;color:var(--soft);max-width:34em}
-  .chips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 26px}
-  .chip{background:#fff;border:2px solid #f1e3c8;border-radius:999px;padding:6px 14px;font-weight:700;font-size:.95rem}
-  .hero-art{position:relative}
-  .hero-art svg{width:100%;height:auto;animation:bob 4s ease-in-out infinite}
-  @keyframes bob{50%{transform:translateY(-10px)}}
-  @media (prefers-reduced-motion:reduce){.hero-art svg{animation:none}}
-  @media (max-width:760px){ .hero .wrap{grid-template-columns:1fr} .hero-art{max-width:300px;margin:0 auto;order:-1} }
-  /* sections */
-  section{padding:56px 0}
-  .section-title{text-align:center;font-size:clamp(1.8rem,4vw,2.6rem)}
-  .section-sub{text-align:center;color:var(--soft);max-width:40em;margin:0 auto 34px}
-  .grid{display:grid;gap:20px}
-  .g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
-  .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-  .card{background:var(--card);border-radius:var(--radius);padding:26px;box-shadow:0 8px 24px rgba(31,35,64,.07);border:3px solid transparent}
-  .card .icon{font-size:2.2rem;line-height:1;margin-bottom:10px}
-  .band{position:relative;overflow:hidden}
-  .band .age{display:inline-block;font-family:"Baloo 2";font-weight:800;font-size:1.1rem;padding:4px 14px;border-radius:999px;margin-bottom:10px}
-  .band.young{border-color:var(--sky)} .band.young .age{background:#dff6fd}
-  .band.older{border-color:var(--berry)} .band.older .age{background:#ffe3ea}
-  .band.sharks{border-color:var(--grass);border-style:dashed} .band.sharks .age{background:#e2f8e9}
-  .band ul{padding-left:1.1em;margin:.6em 0 0}
-  .band li{margin:.25em 0}
-  .tint{background:#fff3d6}
-  .tint2{background:#eaf8ff}
-  /* places */
-  .place h3{display:flex;align-items:center;gap:8px}
+  .hero{padding:64px 0 72px}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+  .hero h1 em{font-style:normal;color:var(--teal)}
+  .lead{font-size:1.15rem;color:var(--soft);max-width:34em}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 20px}
+  .art{background:var(--sand);border-radius:28px;aspect-ratio:1/1;display:grid;place-items:center;position:relative;overflow:hidden}
+  .art svg{width:78%}
+  @media (max-width:820px){.hero .wrap{grid-template-columns:1fr}.art{max-width:360px;width:100%;margin:0 auto;order:-1}}
+  /* levels */
+  .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}
+  @media (max-width:900px){.levels{grid-template-columns:1fr}}
+  .level{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column}
+  .pill{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;border-radius:999px;padding:5px 12px;margin-bottom:14px;color:var(--ink)}
+  .owl .pill{background:var(--owl)} .octo .pill{background:var(--octo)} .shark .pill{background:var(--shark)}
+  .level h3{font-size:1.6rem;margin-bottom:.3em}
+  .level ul{margin:6px 0 0;padding-left:1.1em;color:var(--soft)}
+  .level li{margin:.3em 0}
+  .level.shark{border-style:dashed}
+  /* thinking strip */
+  .think{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:28px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+  .step{padding:20px 18px;border-right:1px solid var(--line)}
+  .step:last-child{border-right:0;background:var(--amber-t)}
+  .step .mono{display:block;margin-bottom:6px}
+  .step strong{display:block;font-family:Fredoka;font-weight:500;font-size:1.12rem;margin-bottom:4px}
+  .step p{font-size:.92rem;color:var(--soft);margin:0}
+  @media (max-width:900px){.steps{grid-template-columns:1fr}.step{border-right:0;border-bottom:1px solid var(--line)}.step:last-child{border-bottom:0}}
+  /* teacher */
+  .teacher .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:52px;align-items:center}
+  .photo{aspect-ratio:4/5;border-radius:28px;background:var(--teal-t);display:grid;place-items:center;color:var(--teal);font-family:Fredoka;font-size:6rem;font-weight:600;overflow:hidden}
+  .photo img{width:100%;height:100%;object-fit:cover}
+  @media (max-width:820px){.teacher .wrap{grid-template-columns:1fr}.photo{max-width:280px}}
+  /* why */
+  .why{background:var(--sand)}
+  .why ul{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:22px 48px}
+  .why li{padding-left:36px;position:relative}
+  .why li::before{content:"";position:absolute;left:0;top:4px;width:22px;height:22px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+  .why strong{display:block;font-family:Fredoka;font-weight:500;font-size:1.15rem}
+  .why span{color:var(--soft)}
+  @media (max-width:700px){.why ul{grid-template-columns:1fr}}
   /* details */
-  .detail{display:flex;gap:14px;align-items:flex-start}
-  .detail .icon{flex:none}
-  .tbc{display:inline-block;background:var(--sun);border-radius:8px;padding:0 8px;font-weight:800;font-size:.9rem}
-  /* blue card */
-  .trust{display:flex;gap:18px;align-items:center;background:#fff;border-radius:var(--radius);padding:24px;border:3px solid var(--sky);max-width:820px;margin:0 auto}
-  .trust .shield{font-size:2.8rem;flex:none}
-  .avatar{flex:none;width:110px;height:110px;border-radius:50%;background:#eaf8ff;border:4px solid var(--sky);display:grid;place-items:center;font-size:3rem;object-fit:cover}
-  @media (max-width:600px){.trust{flex-direction:column;text-align:center}}
+  .details{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:10px 34px;margin-top:30px}
+  .details dl{margin:0}
+  .row{display:grid;grid-template-columns:180px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:0}
+  .row dt{padding-top:3px}
+  .row dd{margin:0}
+  .row dd small{display:block;color:var(--soft);font-size:.92rem}
+  @media (max-width:640px){.row{grid-template-columns:1fr;gap:4px}.details{padding:6px 22px}}
   /* form */
-  form{background:#fff;border-radius:var(--radius);padding:28px;box-shadow:0 8px 24px rgba(31,35,64,.08);max-width:680px;margin:0 auto}
-  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  @media (max-width:600px){.row{grid-template-columns:1fr}}
-  label{display:block;font-weight:700;margin:14px 0 6px}
-  input,select,textarea{width:100%;font:inherit;padding:12px 14px;border:2px solid #e6dcc8;border-radius:14px;background:#fffdf8}
-  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--grape)}
-  .checks label{font-weight:600;display:flex;align-items:center;gap:8px;margin:6px 0}
-  .checks input{width:auto}
-  .small{font-size:.9rem;color:var(--soft)}
-  footer{background:var(--ink);color:#e8e9f5;padding:34px 0;text-align:center}
-  footer a{color:var(--sun)}
+  .book{background:var(--teal-t)}
+  form{background:var(--surface);border-radius:24px;padding:32px;max-width:700px;margin:30px auto 0;border:1px solid var(--line)}
+  form .row{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0;border:0}
+  @media (max-width:600px){form .row{grid-template-columns:1fr}form{padding:24px}}
+  label{display:block;font-weight:700;font-size:.95rem;margin:16px 0 6px}
+  input,select,textarea{width:100%;font:inherit;padding:12px 14px;border:1px solid #D6CFC2;border-radius:12px;background:var(--canvas);color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:transparent}
+  .checks{display:flex;flex-wrap:wrap;gap:8px 22px}
+  .checks label{font-weight:500;display:flex;align-items:center;gap:8px;margin:4px 0}
+  .checks input{width:auto;accent-color:var(--teal)}
+  .small{font-size:.88rem;color:var(--soft)}
+  .center{text-align:center;margin-left:auto;margin-right:auto}
+  footer{background:var(--ink);color:#D5DAE1;padding:40px 0;font-size:.92rem}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+  footer a{color:#fff}
+  footer .small{color:#97A1AF;max-width:60ch}
 </style>
 </head>
 <body>
 
-<header class="top">
+<header>
   <div class="wrap">
-    <!-- Business name: BuildByte Studio -->
     <a class="logo" href="#top" aria-label="BuildByte Studio home">
-      <svg class="bot" viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="10" width="28" height="22" rx="7" fill="#7b61ff"/><circle cx="15" cy="21" r="4" fill="#fff"/><circle cx="25" cy="21" r="4" fill="#fff"/><circle cx="15" cy="21" r="2" fill="#1f2340"/><circle cx="25" cy="21" r="2" fill="#1f2340"/><line x1="20" y1="10" x2="20" y2="4" stroke="#1f2340" stroke-width="2.5"/><circle cx="20" cy="4" r="3" fill="#ffc93c"/></svg>
+      <svg viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="7" width="28" height="22" rx="7" fill="#0F766E"/><circle cx="12" cy="18" r="3.2" fill="#fff"/><circle cx="22" cy="18" r="3.2" fill="#fff"/><rect x="15.5" y="2" width="3" height="6" rx="1.5" fill="#182230"/><circle cx="17" cy="2.6" r="2.6" fill="#E06D3B"/></svg>
       BuildByte Studio
     </a>
     <nav>
-      <a href="#learn">What they learn</a>
-      <a href="#why">Why us</a>
-      <a href="#ages">Levels</a>
-      <a href="#where">Where</a>
+      <a href="#levels">Levels</a>
+      <a href="#teacher">Your teacher</a>
+      <a href="#details">Details</a>
       <a class="btn" href="#book">Register interest</a>
     </nav>
   </div>
@@ -112,140 +133,137 @@
 <section class="hero">
   <div class="wrap">
     <div>
-      <h1>Turn screen time into <span>thinking time.</span></h1>
-      <p class="lead">Small group coding and AI workshops for ages 6 to 14. Kids start with ScratchJr, move on to the BBC micro:bit and its real lights, buttons and sensors, and later build robots, all guided by a real teacher.</p>
-      <div class="chips">
-        <span class="chip">💻 Ages 6 to 14</span>
-        <span class="chip">📍 Brisbane, Springfield and Ipswich</span>
+      <span class="mono eyebrow">Ages 6 to 14 · Brisbane · Springfield · Ipswich</span>
+      <h1>Turn screen time into <em>thinking time.</em></h1>
+      <p class="lead">Small group coding and AI workshops. Kids start with ScratchJr, move on to the BBC micro:bit and its real lights, buttons and sensors, and later build robots, all guided by a real teacher.</p>
+      <div class="actions">
+        <a class="btn" href="#book">Register your interest</a>
+        <a class="btn ghost" href="#levels">See the levels</a>
       </div>
-      <a class="btn" href="#book">Register your interest</a>
-      &nbsp;<a class="btn alt" href="#ages">See age groups</a>
+      <span class="mono">School holiday pilot · Max 8 kids per group</span>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 320 300">
-        <ellipse cx="160" cy="240" rx="110" ry="12" fill="#f1e3c8"/>
-        <rect x="60" y="150" width="200" height="34" rx="6" fill="#4cc9f0"/>
-        <g fill="#ffc93c"><rect x="78" y="160" width="22" height="24" rx="4"/><rect x="149" y="160" width="22" height="24" rx="4"/><rect x="220" y="160" width="22" height="24" rx="4"/></g>
-        <rect x="95" y="60" width="130" height="100" rx="18" fill="#2b2f55"/>
-        <g fill="#ff6b8b">
-          <rect x="118" y="80" width="12" height="12" rx="3"/><rect x="190" y="80" width="12" height="12" rx="3"/>
-          <rect x="118" y="124" width="12" height="12" rx="3"/><rect x="136" y="132" width="12" height="12" rx="3"/><rect x="154" y="134" width="12" height="12" rx="3"/><rect x="172" y="132" width="12" height="12" rx="3"/><rect x="190" y="124" width="12" height="12" rx="3"/>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 300 280">
+        <rect x="40" y="40" width="220" height="150" rx="22" fill="#182230"/>
+        <g fill="#E06D3B">
+          <rect x="95" y="70" width="16" height="16" rx="4"/><rect x="189" y="70" width="16" height="16" rx="4"/>
+          <rect x="85" y="130" width="16" height="16" rx="4"/><rect x="108" y="146" width="16" height="16" rx="4"/><rect x="142" y="150" width="16" height="16" rx="4"/><rect x="176" y="146" width="16" height="16" rx="4"/><rect x="199" y="130" width="16" height="16" rx="4"/>
         </g>
-        <circle cx="72" cy="118" r="16" fill="#5bd17f"/>
-        <circle cx="248" cy="118" r="16" fill="#5bd17f"/>
-        <line x1="160" y1="60" x2="160" y2="30" stroke="#2b2f55" stroke-width="5"/><circle cx="160" cy="24" r="10" fill="#ffc93c"/>
+        <circle cx="62" cy="115" r="12" fill="#0F766E"/><circle cx="238" cy="115" r="12" fill="#0F766E"/>
+        <rect x="40" y="198" width="220" height="30" rx="6" fill="#0F766E"/>
+        <g fill="#F1EDE4"><rect x="58" y="206" width="22" height="22" rx="4"/><rect x="139" y="206" width="22" height="22" rx="4"/><rect x="220" y="206" width="22" height="22" rx="4"/></g>
       </svg>
     </div>
   </div>
 </section>
 
-<section id="learn" class="tint">
+<section id="levels" style="padding-top:20px">
   <div class="wrap">
-    <h2 class="section-title">How kids learn to think like coders</h2>
-    <p class="section-sub">Every workshop is built on the four stages of computational thinking, the problem solving skills behind all technology, plus a friendly first look at AI. Activities link to the Australian Curriculum: Digital Technologies, so what kids learn here helps at school too.</p>
-    <div class="grid g3">
-      <div class="card"><div class="icon">🧩</div><h3>1. Decomposition</h3><p>Breaking a big problem into small, manageable pieces. Kids tackle a project like a game or story one part at a time: the characters, the moves, the score.</p></div>
-      <div class="card"><div class="icon">🔁</div><h3>2. Pattern recognition</h3><p>Spotting similarities and repeats, so a solution that worked before can be reused. In code, repeats become loops.</p></div>
-      <div class="card"><div class="icon">🎯</div><h3>3. Abstraction</h3><p>Focusing on the details that matter and ignoring the rest, so kids can build a clear plan before they code.</p></div>
-      <div class="card"><div class="icon">📋</div><h3>4. Algorithms and programming</h3><p>Writing clear, step by step instructions, then turning them into real code, testing it and fixing the bugs.</p></div>
-      <div class="card"><div class="icon">💡</div><h3>AI</h3><p>How machines learn from examples and make decisions. Kids train a gesture model, test it live, and see how bad examples fool it.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="why">
-  <div class="wrap">
-    <h2 class="section-title">Why BuildByte Studio?</h2>
-    <p class="section-sub">There are lots of coding videos online. Here is what a BuildByte Studio workshop adds.</p>
-    <div class="grid g3">
-      <div class="card"><div class="icon">🧑‍🏫</div><h3>A real teacher, not a video</h3><p>Kids are never left alone with a tutorial. When a bug won't budge, someone is right there to help them think it through.</p></div>
-      <div class="card"><div class="icon">👧</div><h3>Small groups</h3><p>Capped at <span class="tbc">8</span> kids, so nobody sits stuck with a hand up.</p></div>
-      <div class="card"><div class="icon">🔌</div><h3>Kits supplied</h3><p>micro:bits and all the kit are provided. Kids just bring their own tablet or laptop, and we help set it up.</p></div>
-      <div class="card"><div class="icon">🪜</div><h3>A path, not a one off</h3><p>Kids move up when they are ready, often across a few holiday workshops, from Owlets to Octo Coders to Robo Sharks, building real skills over time.</p></div>
-      <div class="card"><div class="icon">🏆</div><h3>Something to show</h3><p>Every workshop ends with a mini showcase for parents, and every level earns a certificate.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="ages" class="tint2">
-  <div class="wrap">
-    <h2 class="section-title">Three levels to grow through</h2>
-    <p class="section-sub">Levels matched to age and stage, so younger kids are never lost and older kids are never bored. Kids move up when they are ready.</p>
-    <div class="grid g3">
-      <div class="card band young">
-        <span class="age">Level 1 · Ages 6 to 8</span>
-        <h3>🦉 Owlets</h3>
-        <p>A first taste of coding with ScratchJr: big colourful picture blocks, made for young learners.</p>
+    <span class="mono eyebrow">Three levels</span>
+    <h2>A clear path from first blocks to robots</h2>
+    <p class="prose" style="color:var(--soft)">Levels are matched to age and stage. Kids move up when they are ready, often across a few holiday workshops.</p>
+    <div class="levels">
+      <article class="level owl">
+        <span class="pill mono">🦉 Level 1 · Ages 6 to 8</span>
+        <h3>Owlets</h3>
+        <p>A first taste of coding with ScratchJr: big, colourful picture blocks made for young learners.</p>
         <ul>
           <li>Make characters move, jump, talk and dance</li>
           <li>Create animated stories and simple games</li>
           <li>Learn sequences, loops and events, one block at a time</li>
-          <li>No reading or typing needed, just picture blocks</li>
-          <li><strong>Bring:</strong> a tablet (iPad or Android) with the free ScratchJr app installed, charged to at least 80%</li>
         </ul>
-      </div>
-      <div class="card band older">
-        <span class="age">Level 2 · Ages 9 to 14</span>
-        <h3>🐙 Octo Coders</h3>
+      </article>
+      <article class="level octo">
+        <span class="pill mono">🐙 Level 2 · Ages 9 to 14</span>
+        <h3>Octo Coders</h3>
         <p>From screen to real gadgets: block coding the BBC micro:bit, a tiny computer with lights, buttons and sensors.</p>
         <ul>
-          <li>Build gadgets like a thermometer, compass, reaction timer and alarm</li>
-          <li>Send messages between micro:bits over radio and make multiplayer games</li>
-          <li>Collect and graph sensor data, then explain what it shows</li>
-          <li>Train a simple AI gesture model and solve algorithm puzzles</li>
-          <li>Grouped by experience, not just age, with stretch challenges for older kids when ready. No ScratchJr experience needed to join</li>
-          <li><strong>Bring:</strong> a personal laptop (not a school locked one) with the Chrome or Edge browser, charged. USB C adapters available on the day</li>
+          <li>Build a thermometer, compass, reaction timer and alarm</li>
+          <li>Send radio messages and make multiplayer games</li>
+          <li>Graph sensor data and train a simple AI gesture model</li>
+          <li>Grouped by experience, with stretch challenges for older kids</li>
         </ul>
-      </div>
-      <div class="card band sharks">
-        <span class="age">Level 3 · Coming later</span>
-        <h3>🦈 Robo Sharks</h3>
+      </article>
+      <article class="level shark">
+        <span class="pill mono">🦈 Level 3 · Coming later</span>
+        <h3>Robo Sharks</h3>
         <p>For Octo Coders ready for more: building and programming micro:bit powered robots.</p>
         <ul>
           <li>Drive, steer and race robots with code</li>
           <li>Use sensors to dodge obstacles and follow lines</li>
-          <li>Design solutions to real engineering challenges</li>
+          <li>Solve real engineering challenges</li>
         </ul>
-      </div>
+      </article>
     </div>
   </div>
 </section>
 
-<section id="where">
+<section class="think" id="learn">
   <div class="wrap">
-    <h2 class="section-title">Where and when</h2>
-    <p class="section-sub">Pilot workshops run in the school holidays, in <span class="tbc">Brisbane western suburbs, Springfield and Ipswich</span>. Exact venues will be shared with families who register.</p>
-    <div class="grid g3">
-      <div class="card place"><h3>📍 Brisbane</h3><p>Venue: <span class="tbc">To be confirmed</span><br>For families in the western suburbs.</p></div>
-      <div class="card place"><h3>📍 Springfield</h3><p>Venue: <span class="tbc">To be confirmed</span><br>For families around Springfield and Greater Springfield.</p></div>
-      <div class="card place"><h3>📍 Ipswich</h3><p>Venue: <span class="tbc">To be confirmed</span><br>For families around Ipswich.</p></div>
-    </div>
-    <div class="grid g2" style="margin-top:20px">
-      <div class="card detail"><div class="icon">📅</div><div><h3>Dates</h3><p>Pilot: <span class="tbc">School holiday dates coming soon</span><br>Each session runs 3 hours, <span class="tbc">9 am to 12 pm</span>.</p></div></div>
-      <div class="card detail"><div class="icon">💲</div><div><h3>Price</h3><p>Pilot target: <span class="tbc">about $45 to $65</span> per child per 3 hour session (AUD).<br>micro:bits and kits supplied. Bring your own tablet or laptop.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<section id="teacher">
-  <div class="wrap">
-    <div class="trust">
-      <!-- PHOTO: replace this circle with <img src="sara.jpg" alt="..." class="avatar"> -->
-      <div class="avatar" aria-hidden="true">🙂</div>
-      <div>
-        <h3>Meet your teacher, Sara</h3>
-        <p>Hi, I'm Sara, and I turn "I can't do it" into "watch this!" With a background in robotics research and over a decade of teaching computing, I treat bugs like puzzles, so kids build real projects instead of copying steps. Expect plenty of tinkering, a few laughs, and a very proud showcase at pickup.</p>
-        <p>I hold a current Queensland <strong>Blue Card</strong> (Working with Children Check). Pop any questions into the <a href="#book">form below</a> before booking.</p>
-      </div>
+    <span class="mono eyebrow">What sits underneath</span>
+    <h2>How kids learn to think like coders</h2>
+    <p class="prose" style="color:var(--soft)">Every workshop builds the four stages of computational thinking, plus a friendly first look at AI. Activities link to the Australian Curriculum: Digital Technologies.</p>
+    <div class="steps">
+      <div class="step"><span class="mono">01</span><strong>Decomposition</strong><p>Break a big problem into small pieces: the characters, the moves, the score.</p></div>
+      <div class="step"><span class="mono">02</span><strong>Patterns</strong><p>Spot repeats and reuse what worked. In code, repeats become loops.</p></div>
+      <div class="step"><span class="mono">03</span><strong>Abstraction</strong><p>Focus on what matters and plan before coding.</p></div>
+      <div class="step"><span class="mono">04</span><strong>Algorithms</strong><p>Write clear steps, turn them into real code, test and fix the bugs.</p></div>
+      <div class="step"><span class="mono">+ AI</span><strong>A peek at AI</strong><p>Train a gesture model, test it live, and see how bad examples fool it.</p></div>
     </div>
   </div>
 </section>
 
-<section id="book" class="tint">
+<section class="teacher" id="teacher">
   <div class="wrap">
-    <h2 class="section-title">Register your interest</h2>
-    <p class="section-sub">Get first dibs on school holiday pilot spots before we post them locally. No payment yet.</p>
-    <!-- FORM: FormSubmit, sends to the BuildByte Studio Gmail -->
+    <!-- PHOTO: replace the S with <img src="sara.jpg" alt="Sara, BuildByte Studio teacher"> -->
+    <div class="photo" aria-hidden="true">S</div>
+    <div class="prose">
+      <span class="mono eyebrow">Your teacher</span>
+      <h2>Hi, I'm Sara.</h2>
+      <p style="font-size:1.15rem">I turn "I can't do it" into "watch this!"</p>
+      <p>With a background in robotics research and over a decade of teaching computing, I treat bugs like puzzles, so kids build real projects instead of copying steps. Expect plenty of tinkering, a few laughs, and a very proud showcase at pickup.</p>
+      <p class="small">I hold a current Queensland Blue Card (Working with Children Check). Pop any questions into the <a href="#book">form below</a> before booking.</p>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <span class="mono eyebrow">Why BuildByte Studio</span>
+    <h2>More than a coding video</h2>
+    <ul>
+      <li><strong>A real teacher in the room</strong><span>When a bug won't budge, someone is right there to help kids think it through.</span></li>
+      <li><strong>Small groups, capped at 8</strong><span>Nobody sits stuck with a hand up.</span></li>
+      <li><strong>A path, not a one off</strong><span>From Owlets to Octo Coders to Robo Sharks, building real skills over time.</span></li>
+      <li><strong>Something to show</strong><span>Every workshop ends with a mini showcase for parents, and every level earns a certificate.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="details">
+  <div class="wrap">
+    <span class="mono eyebrow">Practical details</span>
+    <h2>Everything in one place</h2>
+    <div class="details">
+      <dl>
+        <div class="row"><dt class="mono">When</dt><dd>School holiday pilot, 3 hour sessions, <span class="tbc">9 am to 12 pm</span><small>Dates coming soon. Register below to hear first.</small></dd></div>
+        <div class="row"><dt class="mono">Where</dt><dd>Brisbane western suburbs, Springfield and Ipswich<small>Venues to be confirmed and shared with families who register.</small></dd></div>
+        <div class="row"><dt class="mono">Price</dt><dd>Pilot target <span class="tbc">about $45 to $65</span> per child per session (AUD)<small>No payment needed to register interest.</small></dd></div>
+        <div class="row"><dt class="mono">Group size</dt><dd>Maximum 8 kids, grouped by level and experience</dd></div>
+        <div class="row"><dt class="mono">Bring</dt><dd><strong>Owlets:</strong> a tablet (iPad or Android) with the free ScratchJr app, charged to at least 80%<br><strong>Octo Coders:</strong> a personal laptop (not a school locked one) with Chrome or Edge, charged</dd></div>
+        <div class="row"><dt class="mono">Supplied</dt><dd>micro:bits, kits and USB C adapters</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <div class="center prose" style="text-align:center">
+      <span class="mono eyebrow">Register interest</span>
+      <h2>Get first dibs on pilot spots</h2>
+      <p style="color:var(--soft)">Hear about school holiday dates before we post them locally. No payment yet.</p>
+    </div>
     <form action="https://formsubmit.co/buildbytestudio@gmail.com" method="POST">
       <div class="row">
         <div><label for="parent">Parent or carer name</label><input id="parent" name="parent_name" required autocomplete="name"></div>
@@ -275,7 +293,7 @@
       <input type="hidden" name="_subject" value="New BuildByte Studio interest">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_next" value="https://saramuneeb.github.io/buildbyte-studio/thanks.html">
-      <p style="margin-top:20px"><button class="btn" type="submit">Send my interest</button></p>
+      <p style="margin-top:24px"><button class="btn" type="submit">Send my interest</button></p>
       <p class="small">We only use your details to contact you about workshops. We never share them.</p>
     </form>
   </div>
@@ -285,8 +303,8 @@
 
 <footer>
   <div class="wrap">
-    <p><strong>BuildByte Studio</strong> · Coding and AI workshops for kids, robotics coming soon · Brisbane, Springfield and Ipswich, QLD</p>
-    <p class="small" style="color:#b9bbd6">micro:bit is a trademark of the Micro:bit Educational Foundation. ScratchJr is developed by Tufts University, the MIT Media Lab and Playful Invention Company. This business is independent and not affiliated with any of them.</p>
+    <div><strong>BuildByte Studio</strong><br>Coding and AI workshops for kids, robotics coming soon<br>Brisbane, Springfield and Ipswich, QLD · <a href="mailto:buildbytestudio@gmail.com">buildbytestudio@gmail.com</a></div>
+    <p class="small">micro:bit is a trademark of the Micro:bit Educational Foundation. ScratchJr is developed by Tufts University, the MIT Media Lab and Playful Invention Company. This business is independent and not affiliated with any of them.</p>
   </div>
 </footer>
 
