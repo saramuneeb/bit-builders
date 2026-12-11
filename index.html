@@ -72,6 +72,8 @@
   /* blue card */
   .trust{display:flex;gap:18px;align-items:center;background:#fff;border-radius:var(--radius);padding:24px;border:3px solid var(--sky);max-width:820px;margin:0 auto}
   .trust .shield{font-size:2.8rem;flex:none}
+  .avatar{flex:none;width:110px;height:110px;border-radius:50%;background:#eaf8ff;border:4px solid var(--sky);display:grid;place-items:center;font-size:3rem;object-fit:cover}
+  @media (max-width:600px){.trust{flex-direction:column;text-align:center}}
   /* form */
   form{background:#fff;border-radius:var(--radius);padding:28px;box-shadow:0 8px 24px rgba(31,35,64,.08);max-width:680px;margin:0 auto}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -110,8 +112,8 @@
 <section class="hero">
   <div class="wrap">
     <div>
-      <h1>Kids code it. <span>micro:bit does it!</span></h1>
-      <p class="lead">Hands on coding workshops for kids aged 6 to 14, using the BBC micro:bit, a tiny programmable computer with lights, buttons and sensors. Small groups, real gadgets, and lots of "it worked!" moments.</p>
+      <h1>Turn screen time into <span>thinking time.</span></h1>
+      <p class="lead">Small group coding and AI workshops for ages 6 to 14. Kids start on the BBC micro:bit, a tiny computer with real lights, buttons and sensors, guided by a real teacher.</p>
       <div class="chips">
         <span class="chip">💻 Ages 6 to 14</span>
         <span class="chip">📍 Brisbane and Ipswich</span>
@@ -125,18 +127,14 @@
         <ellipse cx="160" cy="240" rx="110" ry="12" fill="#f1e3c8"/>
         <rect x="60" y="150" width="200" height="34" rx="6" fill="#4cc9f0"/>
         <g fill="#ffc93c"><rect x="78" y="160" width="22" height="24" rx="4"/><rect x="149" y="160" width="22" height="24" rx="4"/><rect x="220" y="160" width="22" height="24" rx="4"/></g>
-        <text x="89" y="210" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="16" fill="#1f2340">0</text>
-        <text x="160" y="210" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="16" fill="#1f2340">1</text>
-        <text x="231" y="210" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="16" fill="#1f2340">2</text>
         <rect x="95" y="60" width="130" height="100" rx="18" fill="#2b2f55"/>
         <g fill="#ff6b8b">
           <rect x="118" y="80" width="12" height="12" rx="3"/><rect x="190" y="80" width="12" height="12" rx="3"/>
           <rect x="118" y="124" width="12" height="12" rx="3"/><rect x="136" y="132" width="12" height="12" rx="3"/><rect x="154" y="134" width="12" height="12" rx="3"/><rect x="172" y="132" width="12" height="12" rx="3"/><rect x="190" y="124" width="12" height="12" rx="3"/>
         </g>
-        <circle cx="72" cy="118" r="16" fill="#5bd17f"/><text x="72" y="124" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="17" fill="#fff">A</text>
-        <circle cx="248" cy="118" r="16" fill="#5bd17f"/><text x="248" y="124" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="17" fill="#fff">B</text>
+        <circle cx="72" cy="118" r="16" fill="#5bd17f"/>
+        <circle cx="248" cy="118" r="16" fill="#5bd17f"/>
         <line x1="160" y1="60" x2="160" y2="30" stroke="#2b2f55" stroke-width="5"/><circle cx="160" cy="24" r="10" fill="#ffc93c"/>
-        <text x="40" y="50" font-size="30">✨</text><text x="250" y="60" font-size="26">💡</text>
       </svg>
     </div>
   </div>
@@ -151,7 +149,7 @@
       <div class="card"><div class="icon">🔁</div><h3>2. Pattern recognition</h3><p>Spotting similarities and repeats, so a solution that worked before can be reused. In code, repeats become loops.</p></div>
       <div class="card"><div class="icon">🎯</div><h3>3. Abstraction</h3><p>Focusing on the details that matter and ignoring the rest, so kids can build a clear plan before they code.</p></div>
       <div class="card"><div class="icon">📋</div><h3>4. Algorithms and programming</h3><p>Writing clear, step by step instructions, then turning them into real code on the micro:bit, testing it and fixing the bugs.</p></div>
-      <div class="card"><div class="icon">💡</div><h3>AI</h3><p>How machines learn from examples and make decisions. Kids train a simple micro:bit gesture model and talk about where AI gets things wrong.</p></div>
+      <div class="card"><div class="icon">💡</div><h3>AI</h3><p>How machines learn from examples and make decisions. Kids train a gesture model, test it live, and see how bad examples fool it.</p></div>
     </div>
   </div>
 </section>
@@ -162,11 +160,10 @@
     <p class="section-sub">There are lots of coding videos online. Here is what a BuildByte Studio workshop adds.</p>
     <div class="grid g3">
       <div class="card"><div class="icon">🧑‍🏫</div><h3>A real teacher, not a video</h3><p>Kids are never left alone with a tutorial. When a bug won't budge, someone is right there to help them think it through.</p></div>
-      <div class="card"><div class="icon">👧</div><h3>Small groups</h3><p>Every child gets attention, has a go, and gets to show what they made.</p></div>
+      <div class="card"><div class="icon">👧</div><h3>Small groups</h3><p>Capped at <span class="tbc">8</span> kids, so nobody sits stuck with a hand up.</p></div>
       <div class="card"><div class="icon">🔌</div><h3>Everything supplied</h3><p>No need to buy a micro:bit or work out which kit to get. Just bring your child.</p></div>
-      <div class="card"><div class="icon">🪜</div><h3>A path, not a one off</h3><p>Kids move up through levels each term, from Owlets to Octo Coders to Robo Sharks, building real skills over time.</p></div>
+      <div class="card"><div class="icon">🪜</div><h3>A path, not a one off</h3><p>Kids move up a level each school holiday when they are ready, from Owlets to Octo Coders to Robo Sharks, building real skills over time.</p></div>
       <div class="card"><div class="icon">🏆</div><h3>Something to show</h3><p>Every workshop ends with a mini showcase for parents, and every level earns a certificate.</p></div>
-      <div class="card"><div class="icon">🛡️</div><h3>Safe and trusted</h3><p>Run by a Blue Card holder, with clear communication with parents before and after each session.</p></div>
     </div>
   </div>
 </section>
@@ -192,11 +189,11 @@
         <h3>🐙 Octo Coders</h3>
         <p>Bigger projects and real problem solving with the micro:bit's sensors and radio.</p>
         <ul>
-          <li>Build gadgets like a thermometer, compass, step counter and alarm</li>
+          <li>Build gadgets like a thermometer, compass, reaction timer and alarm</li>
           <li>Send messages between micro:bits over radio and make multiplayer games</li>
           <li>Collect and graph sensor data, then explain what it shows</li>
           <li>Train a simple AI gesture model and solve algorithm puzzles</li>
-          <li>Step up from blocks to Python when ready</li>
+          <li>Grouped by experience, not just age: newcomers start with blocks, confident coders move on to Python</li>
         </ul>
       </div>
       <div class="card band sharks">
@@ -216,26 +213,27 @@
 <section id="where">
   <div class="wrap">
     <h2 class="section-title">Where and when</h2>
-    <p class="section-sub">Workshops run in Brisbane and Ipswich, Queensland. Exact venues will be shared with families who register.</p>
+    <p class="section-sub">Pilot workshops run in the school holidays, in <span class="tbc">Brisbane western suburbs, Springfield and Ipswich</span>. Exact venues will be shared with families who register.</p>
     <div class="grid g2">
       <div class="card place"><h3>📍 Brisbane</h3><p>Venue: <span class="tbc">To be confirmed</span><br>Likely a local library or community hall.</p></div>
       <div class="card place"><h3>📍 Ipswich</h3><p>Venue: <span class="tbc">To be confirmed</span><br>Likely a local library or community hall.</p></div>
     </div>
-    <div class="grid g3" style="margin-top:20px">
-      <div class="card detail"><div class="icon">📅</div><div><h3>Dates</h3><p>Pilot workshops: <span class="tbc">Dates coming soon</span><br>School holiday sessions planned.</p></div></div>
-      <div class="card detail"><div class="icon">💲</div><div><h3>Price</h3><p><span class="tbc">Price TBC</span> per child (AUD)<br>All equipment supplied.</p></div></div>
-      <div class="card detail"><div class="icon">👧</div><div><h3>Group size</h3><p>Small groups so every child gets help when they need it.</p></div></div>
+    <div class="grid g2" style="margin-top:20px">
+      <div class="card detail"><div class="icon">📅</div><div><h3>Dates</h3><p>Pilot: <span class="tbc">School holiday dates coming soon</span><br>Half day sessions.</p></div></div>
+      <div class="card detail"><div class="icon">💲</div><div><h3>Price</h3><p>Pilot target: <span class="tbc">about $45 to $65</span> per child per half day (AUD).<br>All equipment supplied.</p></div></div>
     </div>
   </div>
 </section>
 
-<section id="safety">
+<section id="teacher">
   <div class="wrap">
     <div class="trust">
-      <div class="shield">🛡️</div>
+      <!-- PHOTO: replace this circle with <img src="sara.jpg" alt="..." class="avatar"> -->
+      <div class="avatar" aria-hidden="true">🙂</div>
       <div>
-        <h3>Safe, friendly and checked</h3>
-        <p>Your workshop leader holds a current Queensland <strong>Blue Card</strong> (Working with Children Check). Workshops are small and supervised at all times, and parents are welcome to ask any questions before booking.</p>
+        <h3>Meet your teacher, <span class="tbc">[First name]</span></h3>
+        <p><span class="tbc">[Two or three lines about you and how you teach.]</span></p>
+        <p>I hold a current Queensland <strong>Blue Card</strong> (Working with Children Check), and parents are always welcome to ask questions before booking.</p>
       </div>
     </div>
   </div>
@@ -244,7 +242,7 @@
 <section id="book" class="tint">
   <div class="wrap">
     <h2 class="section-title">Register your interest</h2>
-    <p class="section-sub">Pop your details in and we will let you know first when dates and prices are set. No payment needed now.</p>
+    <p class="section-sub">Get first dibs on school holiday pilot spots before we post them locally. No payment yet.</p>
     <!-- GOOGLE FORM: replace GOOGLE_FORM_LINK with the share link of Sara's Google Form -->
     <div class="trust" style="flex-direction:column;text-align:center;border-color:var(--grape)">
       <div class="shield">📝</div>
