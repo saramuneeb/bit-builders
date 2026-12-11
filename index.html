@@ -162,7 +162,7 @@
       <div class="card"><div class="icon">🧑‍🏫</div><h3>A real teacher, not a video</h3><p>Kids are never left alone with a tutorial. When a bug won't budge, someone is right there to help them think it through.</p></div>
       <div class="card"><div class="icon">👧</div><h3>Small groups</h3><p>Capped at <span class="tbc">8</span> kids, so nobody sits stuck with a hand up.</p></div>
       <div class="card"><div class="icon">🔌</div><h3>Everything supplied</h3><p>No need to buy a micro:bit or work out which kit to get. Just bring your child.</p></div>
-      <div class="card"><div class="icon">🪜</div><h3>A path, not a one off</h3><p>Kids move up a level each school holiday when they are ready, from Owlets to Octo Coders to Robo Sharks, building real skills over time.</p></div>
+      <div class="card"><div class="icon">🪜</div><h3>A path, not a one off</h3><p>Kids move up when they are ready, often across a few holiday workshops, from Owlets to Octo Coders to Robo Sharks, building real skills over time.</p></div>
       <div class="card"><div class="icon">🏆</div><h3>Something to show</h3><p>Every workshop ends with a mini showcase for parents, and every level earns a certificate.</p></div>
     </div>
   </div>
@@ -214,13 +214,14 @@
   <div class="wrap">
     <h2 class="section-title">Where and when</h2>
     <p class="section-sub">Pilot workshops run in the school holidays, in <span class="tbc">Brisbane western suburbs, Springfield and Ipswich</span>. Exact venues will be shared with families who register.</p>
-    <div class="grid g2">
-      <div class="card place"><h3>📍 Brisbane</h3><p>Venue: <span class="tbc">To be confirmed</span><br>Likely a local library or community hall.</p></div>
-      <div class="card place"><h3>📍 Ipswich</h3><p>Venue: <span class="tbc">To be confirmed</span><br>Likely a local library or community hall.</p></div>
+    <div class="grid g3">
+      <div class="card place"><h3>📍 Brisbane</h3><p>Venue: <span class="tbc">To be confirmed</span><br>For families in the western suburbs.</p></div>
+      <div class="card place"><h3>📍 Springfield</h3><p>Venue: <span class="tbc">To be confirmed</span><br>For families around Springfield and Greater Springfield.</p></div>
+      <div class="card place"><h3>📍 Ipswich</h3><p>Venue: <span class="tbc">To be confirmed</span><br>For families around Ipswich.</p></div>
     </div>
     <div class="grid g2" style="margin-top:20px">
-      <div class="card detail"><div class="icon">📅</div><div><h3>Dates</h3><p>Pilot: <span class="tbc">School holiday dates coming soon</span><br>Half day sessions.</p></div></div>
-      <div class="card detail"><div class="icon">💲</div><div><h3>Price</h3><p>Pilot target: <span class="tbc">about $45 to $65</span> per child per half day (AUD).<br>All equipment supplied.</p></div></div>
+      <div class="card detail"><div class="icon">📅</div><div><h3>Dates</h3><p>Pilot: <span class="tbc">School holiday dates coming soon</span><br>Each session runs 3 hours, <span class="tbc">9 am to 12 pm</span>.</p></div></div>
+      <div class="card detail"><div class="icon">💲</div><div><h3>Price</h3><p>Pilot target: <span class="tbc">about $45 to $65</span> per child per 3 hour session (AUD).<br>All equipment supplied.</p></div></div>
     </div>
   </div>
 </section>
@@ -231,9 +232,9 @@
       <!-- PHOTO: replace this circle with <img src="sara.jpg" alt="..." class="avatar"> -->
       <div class="avatar" aria-hidden="true">🙂</div>
       <div>
-        <h3>Meet your teacher, <span class="tbc">[First name]</span></h3>
-        <p><span class="tbc">[Two or three lines about you and how you teach.]</span></p>
-        <p>I hold a current Queensland <strong>Blue Card</strong> (Working with Children Check), and parents are always welcome to ask questions before booking.</p>
+        <h3>Meet your teacher, Sara</h3>
+        <p>I teach kids to slow down, test an idea, and figure out why a bug happened, without taking over the keyboard. Sessions stay calm, curious and practical, with plenty of time to tinker.</p>
+        <p>I hold a current Queensland <strong>Blue Card</strong> (Working with Children Check), and parents are welcome to message me with any questions before booking.</p>
       </div>
     </div>
   </div>
@@ -243,13 +244,39 @@
   <div class="wrap">
     <h2 class="section-title">Register your interest</h2>
     <p class="section-sub">Get first dibs on school holiday pilot spots before we post them locally. No payment yet.</p>
-    <!-- GOOGLE FORM: replace GOOGLE_FORM_LINK with the share link of Sara's Google Form -->
-    <div class="trust" style="flex-direction:column;text-align:center;border-color:var(--grape)">
-      <div class="shield">📝</div>
-      <p>It takes about one minute. Tell us your child's age, your suburb and the times that suit you.</p>
-      <p><a class="btn" href="GOOGLE_FORM_LINK" target="_blank" rel="noopener">Open the interest form</a></p>
+    <!-- FORM: replace BUSINESS_EMAIL with the BuildByte Studio email (FormSubmit, no signup) -->
+    <form action="https://formsubmit.co/BUSINESS_EMAIL" method="POST">
+      <div class="row">
+        <div><label for="parent">Parent or carer name</label><input id="parent" name="parent_name" required autocomplete="name"></div>
+        <div><label for="email">Email</label><input id="email" type="email" name="email" required autocomplete="email"></div>
+      </div>
+      <div class="row">
+        <div><label for="phone">Phone (optional)</label><input id="phone" type="tel" name="phone" autocomplete="tel"></div>
+        <div><label for="suburb">Suburb</label><input id="suburb" name="suburb" placeholder="e.g. Springfield"></div>
+      </div>
+      <div class="row">
+        <div><label for="kids">Number of children</label><select id="kids" name="children"><option>1</option><option>2</option><option>3</option><option>4 or more</option></select></div>
+        <div><label for="ages">Child's age(s)</label><input id="ages" name="child_ages" placeholder="e.g. 7 and 10"></div>
+      </div>
+      <label>Preferred location</label>
+      <div class="checks">
+        <label><input type="checkbox" name="location" value="Brisbane"> Brisbane</label>
+        <label><input type="checkbox" name="location" value="Springfield"> Springfield</label>
+        <label><input type="checkbox" name="location" value="Ipswich"> Ipswich</label>
+      </div>
+      <label>Best times in the school holidays</label>
+      <div class="checks">
+        <label><input type="checkbox" name="times" value="Mornings"> Mornings</label>
+        <label><input type="checkbox" name="times" value="Afternoons"> Afternoons</label>
+              </div>
+      <label for="msg">Anything else? (optional)</label>
+      <textarea id="msg" name="message" rows="3"></textarea>
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <input type="hidden" name="_subject" value="New BuildByte Studio interest">
+      <input type="hidden" name="_template" value="table">
+      <p style="margin-top:20px"><button class="btn" type="submit">Send my interest</button></p>
       <p class="small">We only use your details to contact you about workshops. We never share them.</p>
-    </div>
+    </form>
   </div>
 </section>
 
@@ -257,7 +284,7 @@
 
 <footer>
   <div class="wrap">
-    <p><strong>BuildByte Studio</strong> · micro:bit coding workshops for kids · Brisbane and Ipswich, QLD</p>
+    <p><strong>BuildByte Studio</strong> · Coding and AI workshops for kids · Brisbane, Springfield and Ipswich, QLD</p>
     <p class="small" style="color:#b9bbd6">micro:bit is a trademark of the Micro:bit Educational Foundation. This business is independent and not affiliated with it.</p>
   </div>
 </footer>
